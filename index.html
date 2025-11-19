@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bio Zenits</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            background-color: #252423;
+            color: #1d4d1a;
+        }
+
+        :root {
+            --verde: #499B83;
+            --verde-oscuro: #376f5e;
+            --transition: 0.3s ease;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(73, 155, 131, 0.55);
+            backdrop-filter: blur(3px);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        header img {
+            height: 55px;
+            width: auto;
+        }
+
+        .titulo {
+            flex-grow: 1;
+            text-align: center;
+            font-size: 1.7rem;
+            font-weight: bold;
+        }
+
+        nav a {
+            margin-left: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 6px;
+            white-space: nowrap;
+            transition: background-color var(--transition), transform var(--transition);
+        }
+
+        nav a:hover {
+            background-color: white;
+            color: var(--verde-oscuro);
+            transform: scale(1.05);
+        }
+
+        .banner {
+            height: 70vh;
+            background-image: url('imgHGW.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 80px;
+            color: black;
+            font-size: 2.4rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        section {
+            padding: 40px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .caja {
+            background: #f4fff4;
+            border-left: 6px solid var(--verde);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: var(--verde-oscuro);
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #9B498B;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="logo.png" alt="Logo" />
+        <div class="titulo">BioZenits - HGW</div>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="catálogo.html">Catálogo</a>
+            <a href="sobrehgw.html">Sobre HGW</a>
+        </nav>
+    </header>
+
+    <section class="banner">
+        ¡Bienvenidos a BioZenits! <br> Salud que inspira calma.
+    </section>
+
+    <section class="sobre">
+        <div class="caja">
+            <h2>Sobre Bio Zenits</h2>
+            <p>Somos <strong>BioZenits</strong>, una marca dedicada a llevar bienestar 
+            real a la vida diaria. Distribuimos productos naturales de HGW elaborados
+             a partir de ingredientes nobles como el ganoderma, arándanos y turmalina. 
+             Nuestro catálogo mezcla lo mejor de lo funcional y lo delicioso: alimentos junto con productos de cuidado personal. <br>
+
+Cada producto está pensado para apoyar la salud de forma integral para el equilibrio general del cuerpo. Creemos en el poder de lo natural para guiarte a un estado de calma, claridad y energía estable. Por eso vivimos bajo una idea sencilla: <strong>salud que inspira calma.</strong></p>
+        </div>
+
+        <div class="caja">
+            <h2>¿Qué es HGW?</h2>
+            <p>Health Green World (HGW) es una empresa líder en productos 
+            naturales que combinan ciencia, nutrición y bienestar diario. 
+            Con fórmulas basadas en ganoderma, arándanos y extractos minerales 
+            de alta calidad, HGW ofrece alimentos funcionales y artículos de 
+            cuidado personal diseñados para mejorar la energía, fortalecer el 
+            cuerpo y apoyar la salud de forma continua. <br>
+
+Además de su línea de productos, HGW impulsa un modelo de afiliación que permite a 
+cualquier persona convertirse en distribuidor oficial, recibir capacitación, 
+obtener ganancias por ventas y construir su propio negocio dentro de una comunidad en crecimiento. 
+Es una oportunidad accesible para quienes buscan emprender con respaldo, productos confiables 
+y una marca que ya genera resultados. <br>
+HGW no solo ofrece bienestar, también abre puertas para crecer y emprender.</p>
+        </div>
+
+        <div class="caja">
+            <h2>Nuestros Productos Estrella</h2>
+            <p>Productos principales.</p>
+        </div>
+
+        <div class="caja">
+            <h2>Beneficios de Usar Nuestros Productos</h2>
+            <p>Beneficios generales.</p>
+        </div>
+    </section>
+
+    <footer>
+        <h1>Contáctanos</h1>
+        <p>WhatsApp +57 321 902 10 98| Instagram - BioZenits | TikTok - bio.zenits</p>
+        <p>Contacto: biozenits@gmail.com</p>
+    </footer>
+</body>
+</html>

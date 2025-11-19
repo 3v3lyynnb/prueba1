@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo Bio Zenits</title>
+    <style>
+        :root {
+            --verde: #499B83;
+            --verde-oscuro: #73aa9a;
+            --transition: 0.3s ease;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            background-color: #252423;
+            color: #1d4d1a;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(73, 155, 131, 0.55);
+            backdrop-filter: blur(3px);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        header img {
+            height: 55px;
+        }
+
+        .titulo {
+            flex-grow: 1;
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+
+        nav a {
+            margin-left: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 14px;
+            border-radius: 6px;
+            transition: background-color var(--transition), transform var(--transition);
+        }
+
+        nav a:hover {
+            background-color: white;
+            color: var(--verde-oscuro);
+            transform: scale(1.05);
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 120px auto 40px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            color: var(--verde-oscuro);
+        }
+
+        /* Botones de filtro */
+        .filtros {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .filtros button {
+            background: var(--verde);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            margin: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color var(--transition), transform var(--transition);
+        }
+
+        .filtros button:hover {
+            background-color: var(--verde-oscuro);
+            transform: scale(1.05);
+        }
+
+        /* Tarjetas de producto */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .producto {
+            background: #f4fff4;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .producto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        .producto img {
+            width: 100%;
+            height: 100;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .nombre-producto {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 12px 0;
+            color: var(--verde-oscuro);
+        }
+
+        .boton-ver {
+            background: #499B83;
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color var(--transition), transform var(--transition);
+        }
+
+        .boton-ver:hover {
+            background-color: var(--verde-oscuro);
+            transform: scale(1.05);
+        }
+
+        .descripcion {
+            display: none;
+            margin-top: 10px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;} to {opacity: 1;}
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="logo.png" alt="Logo" />
+        <div class="titulo">BioZenits - HGW</div>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="catálogo.html">Catálogo</a>
+            <a href="sobrehgw.html">Sobre HGW</a>
+        </nav>
+    </header>
+
+    <div class="contenedor">
+        <h2>Filtros por categoría</h2>
+        <div class="filtros">
+            <button onclick="filtrar('todos')">Todos</button>
+            <button onclick="filtrar('alimentos')">Alimentos</button>
+            <button onclick="filtrar('cuidado')">Cuidado Personal</button>
+            <button onclick="filtrar('cosmeticos')">Cosméticos</button>
+        </div>
+
+        <h2>Filtros por beneficios</h2>
+        <div class="filtros">
+            <button onclick="filtrarBeneficio('desintoxicar')">Desintoxicar</button>
+            <button onclick="filtrarBeneficio('antioxidante')">Antioxidantes</button>
+            <button onclick="filtrarBeneficio('energia')">Energía</button>
+        </div>
+
+        <div class="grid" id="listaProductos">
+            <!-- Alimentos-->
+            <div class="producto" data-cat="alimentos" data-ben="desintoxicar,antioxidante">
+                <img src="berrycoffee.JPG" alt="Producto" />
+                <div class="nombre-producto">Berry coffee</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <div class="producto" data-cat="alimentos" data-ben="desintoxicar,antioxidante">
+                <img src="berryganocoffee.JPG" alt="Producto" />
+                <div class="nombre-producto">Berry gano coffee</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <div class="producto" data-cat="alimentos" data-ben="energia">
+                <img src="img1.jpg" alt="Producto" />
+                <div class="nombre-producto">Berry juice high VC</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <div class="producto" data-cat="alimentos" data-ben="energia">
+                <img src="lactiberry.JPG" alt="Producto" />
+                <div class="nombre-producto">Lactiberry</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <div class="producto" data-cat="alimentos" data-ben="energia">
+                <img src="ganodermasolublecoffee.JPG" alt="Producto" />
+                <div class="nombre-producto">Ganoderma soluble coffee</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <div class="producto" data-cat="alimentos" data-ben="energia">
+                <img src="img1.jpg" alt="Producto" />
+                <div class="nombre-producto">Blueberry coffee</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <div class="producto" data-cat="alimentos" data-ben="energia">
+                <img src="mermelada1.JPG" alt="Producto" />
+                <div class="nombre-producto">Blueberry fruit tea (Mermelada)</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <div class="producto" data-cat="alimentos" data-ben="energia">
+                <img src="blueberrysoyprotein.JPG" alt="Producto" />
+                <div class="nombre-producto">Blueberry soy protein powder</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <div class="producto" data-cat="alimentos" data-ben="energia">
+                <img src="img1.jpg" alt="Producto" />
+                <div class="nombre-producto">Black tea coffee</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <div class="producto" data-cat="alimentos" data-ben="energia">
+                <img src="img1.jpg" alt="Producto" />
+                <div class="nombre-producto">Pure blueberry</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <div class="producto" data-cat="alimentos" data-ben="energia">
+                <img src="img1.jpg" alt="Producto" />
+                <div class="nombre-producto">Blueberry grains biscuit</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <div class="producto" data-cat="alimentos" data-ben="energia">
+                <img src="img1.jpg" alt="Producto" />
+                <div class="nombre-producto">Concentrate Blueberry</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <!-- cuidado personal -->
+
+            <div class="producto" data-cat="cuidado" data-ben="">
+                <img src="pastaherbs.JPG" alt="Producto" />
+                <div class="nombre-producto">Herbs toothpaste</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <div class="producto" data-cat="cuidado" data-ben="">
+                <img src="pastablanca.JPG" alt="Producto" />
+                <div class="nombre-producto">Turmaline toothpaste (white)</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <div class="producto" data-cat="cuidado" data-ben="">
+                <img src="pastanegra.JPG" alt="Producto" />
+                <div class="nombre-producto">Tourmaline toothpaste (black)</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <div class="producto" data-cat="cuidado" data-ben="">
+                <img src="jabonoliva.JPG" alt="Producto" />
+                <div class="nombre-producto">Olive soap</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <div class="producto" data-cat="cuidado" data-ben="">
+                <img src="jabonturmalina.JPG" alt="Producto" />
+                <div class="nombre-producto">Turmalina soap</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <div class="producto" data-cat="cuidado" data-ben="">
+                <img src="protectores.JPG" alt="Producto" />
+                <div class="nombre-producto">Protector diario</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <div class="producto" data-cat="cuidado" data-ben="">
+                <img src="toallasdia.JPG" alt="Producto" />
+                <div class="nombre-producto">Toalla sanitaria - Día</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <div class="producto" data-cat="cuidado" data-ben="">
+                <img src="img1.jpg" alt="Producto" />
+                <div class="nombre-producto">Toalla sanitaria - Noche</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+            <div class="producto" data-cat="cuidado" data-ben="">
+                <img src="img1.jpg" alt="Producto" />
+                <div class="nombre-producto">Whitening sunscreen lotion</div>
+                <button class="boton-ver" onclick="toggleDescripcion(this)">Ver más</button>
+                <div class="descripcion">
+                    Aquí puedes describir los beneficios, ingredientes y cómo se usa.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleDescripcion(boton) {
+            const desc = boton.nextElementSibling;
+            desc.style.display = desc.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function filtrar(tipo) {
+            const productos = document.querySelectorAll('.producto');
+            productos.forEach(p => {
+                if (tipo === 'todos' || p.dataset.cat === tipo) {
+                    p.style.display = 'block';
+                } else {
+                    p.style.display = 'none';
+                }
+            });
+        }
+
+        function filtrarBeneficio(benef) {
+            const productos = document.querySelectorAll('.producto');
+            productos.forEach(p => {
+                const beneficios = p.dataset.ben.split(',');
+                if (beneficios.includes(benef)) {
+                    p.style.display = 'block';
+                } else {
+                    p.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
